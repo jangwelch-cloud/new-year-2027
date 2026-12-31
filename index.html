@@ -1214,7 +1214,8 @@ body.video-failed #sound-btn {
   });
 
   /* 화면 한 번 탭: 기다리지 않고 모든 글을 바로 보여 준다 (영상 실패 시엔 재생 재시도) */
-  reelScene.addEventListener("click", function (ev) {
+  document.addEventListener("click", function (ev) {
+    if (!reelScene.classList.contains("open")) return;
     var t = ev.target;
     if (t && t.closest && t.closest("button")) return;
     if (videoFailed) {
