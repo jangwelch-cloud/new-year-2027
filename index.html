@@ -209,13 +209,15 @@ main.stage {
 
 .cover-title {
   font-family: "Hahmlet", "Noto Serif KR", Georgia, serif;
-  font-size: clamp(30px, 8.4vw, 40px);
+  font-size: clamp(25px, 7.4vw, 34px);
   font-weight: 800;
   color: var(--ivory);
   letter-spacing: -0.01em;
   line-height: 1.28;
   margin-bottom: 30px;
   text-shadow: 0 2px 18px rgba(8, 20, 52, 0.65), 0 0 26px rgba(255, 224, 150, 0.28);
+  white-space: nowrap;
+  text-wrap: balance;
 }
 
 /* 눌러서 여는 봉투 버튼 */
@@ -397,15 +399,16 @@ main.stage {
   letter-spacing: 0.14em;
 }
 
-.env-to-label {
+.env-from-label {
   position: absolute;
   bottom: 18px;
-  left: 20px;
+  right: 22px;
   font-family: "Hahmlet", "Noto Serif KR", Georgia, serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--navy);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
+  line-height: 1;
   z-index: 2;
 }
 
@@ -505,17 +508,6 @@ main.stage {
   border-radius: 999px;
   margin-bottom: 12px;
   letter-spacing: 0.05em;
-}
-
-.recipient-line {
-  position: relative;
-  z-index: 1;
-  font-family: "Hahmlet", "Noto Serif KR", Georgia, serif;
-  font-size: 15.5px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  letter-spacing: 0.06em;
-  margin-bottom: 12px;
 }
 
 /* 붓글씨 느낌의 메인 타이틀 */
@@ -741,13 +733,13 @@ main.stage {
   <!-- SCENE 1: 눌러서 여는 봉인된 새해 봉투 -->
   <section class="cover-scene" id="cover-scene">
     <p class="cover-eyebrow">2027 정미년</p>
-    <h1 class="cover-title">새해 인사 카드</h1>
+    <h1 class="cover-title">새해 복 많이 받으세요</h1>
 
     <button type="button" class="envelope-btn" id="open-btn" aria-label="금빛 봉인을 눌러 새해 인사 카드 열기">
       <div class="env-body">
         <div class="env-fold-left"></div>
         <div class="env-fold-right"></div>
-        <div class="env-to-label">소중한 분께</div>
+        <div class="env-from-label">오션커뮤니케이션즈</div>
       </div>
       <div class="env-flap"></div>
       <div class="wax-seal">
@@ -792,7 +784,6 @@ main.stage {
       </div>
 
       <span class="year-badge">2027 · 정미년(丁未年)</span>
-      <p class="recipient-line">소중한 분께</p>
       <h2 class="card-headline">새해 <span class="bok">복</span> 많이<br>받으세요</h2>
       <div class="card-divider"></div>
       <p class="card-message">지난 한 해 보내 주신 따뜻한 마음과
@@ -801,7 +792,7 @@ main.stage {
 다가오는 2027년 정미년에는
 <span class="hl-navy">건강과 행복</span>이 늘 곁에 머물고,
 바라시는 일마다 <span class="hl-gold">기쁜 결실</span>이
-맺히기를 기원합니다.</p>
+함께 하시기를 기원합니다.</p>
       <p class="sender-line">장경국 드림</p>
 
       <div class="pouch-section">
