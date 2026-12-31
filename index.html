@@ -951,7 +951,6 @@ body.video-failed #sound-btn {
      드러내는 시점은 1.2초(29번째 프레임 1.208초)다. 글자는 이 순간부터 초 단위로 사르르 나타난다. */
   var SUNRISE_SEC = 1.2;
   var prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var REVEAL_SAFETY_MS = (SUNRISE_SEC + 9) * 1000; /* 영상이 멈춰 있어도 글자는 끝까지 나오게 하는 안전장치 */
 
   var body = document.body;
   var coverScene = document.getElementById("cover-scene");
@@ -966,6 +965,13 @@ body.video-failed #sound-btn {
   var video = document.getElementById("bg-video");
   var videoSrc = document.getElementById("bg-video-src");
   var rvEls = Array.prototype.slice.call(document.querySelectorAll(".rv[data-at]"));
+  var LAST_REVEAL_AT = 0;
+  rvEls.forEach(function (el) {
+    var at = parseFloat(el.getAttribute("data-at")) || 0;
+    if (at > LAST_REVEAL_AT) LAST_REVEAL_AT = at;
+  });
+  /* 마지막 글자 시점을 한참 지나도록 영상이 멈춰 있으면(안전장치) 글자를 모두 보여 준다 */
+  var REVEAL_SAFETY_MS = (SUNRISE_SEC + LAST_REVEAL_AT + 2.5) * 1000;
 
   /* ---------- 배경 영상 ---------- */
   var videoFailed = false;
@@ -1278,8 +1284,13 @@ body.video-failed #sound-btn {
       if (!reelScene.classList.contains("open")) return; /* 닫힘 */
       if (body.classList.contains("instant")) return;   /* 탭으로 전체 표시 완료 */
       revealByTime(video.currentTime || 0);
+      var allShown = true;
+      for (var i = 0; i < rvEls.length; i++) {
+        if (!rvEls[i].classList.contains("shown")) { allShown = false; break; }
+      }
+      /* 모두 떴으면 감시를 끝낸다 — 영상이 15초 뒤 0초로 되돌아가도 글자는 그대로 남는다 */
+      if (allShown) return;
       if (Date.now() - startedAt > REVEAL_SAFETY_MS) {
-        body.classList.add("instant");
         showAllNow();
         return;
       }
